@@ -1,4 +1,37 @@
 // Randomized, reachable positions. A shuffled grid leaves space for labels and walls.
+function randomizeArena(objects, enemies, walls, player, random = Math.random) {
+ const gap = 55;
+ for (let attempt = 0; attempt < 8 && walls.length; attempt++) {
+  const candidate = [];
+  for (const {w, h} of walls) {
+   for (let trial = 0; trial < 40; trial++) {
+    const wall = {
+     x: 65 + Math.floor(random() * (831 - w)),
+     y: 105 + Math.floor(random() * (341 - h)),
+     w, h
+    };
+    if (blocked(player.x, player.y, 75, [wall])) continue;
+    if (candidate.some(other =>
+     wall.x < other.x + other.w + gap && wall.x + w + gap > other.x &&
+     wall.y < other.y + other.h + gap && wall.y + h + gap > other.y
+    )) continue;
+    candidate.push(wall);
+    break;
+   }
+  }
+  if (candidate.length !== walls.length) continue;
+  const chest = layout12(objects, enemies, candidate, player, random);
+  if (chest) {
+   walls.splice(0, walls.length, ...candidate);
+   return chest;
+  }
+ }
+ const chest = layout12(objects, enemies, walls, player, random);
+ if (chest || !walls.length) return chest;
+ walls.length = 0;
+ return layout12(objects, enemies, walls, player, random);
+}
+
 function layout12(objects,enemies,walls,player,random=Math.random){
  const occupied=[{...player,r:95}], points=[];
  for(let y=90;y<=460;y+=10)for(let x=65;x<=895;x+=10)if(!blocked(x,y,30,walls))points.push({x,y});

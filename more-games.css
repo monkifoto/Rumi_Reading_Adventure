@@ -1,0 +1,52 @@
+.arcade-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr));
+  gap: 14px;
+  padding: 4px 2px 12px;
+}
+
+.arcade-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid #ac90e2;
+  border-radius: 16px;
+  background: #352451;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 4px #160e24;
+}
+
+.arcade-card:hover,
+.arcade-card:focus-visible {
+  outline: 3px solid #ffda75;
+  outline-offset: 2px;
+}
+
+.arcade-card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.arcade-card-copy {
+  display: grid;
+  flex: 1;
+  gap: 5px;
+  padding: 12px;
+}
+
+.arcade-card-copy small {
+  color: #e1d8ef;
+}
+
+.arcade-play {
+  justify-self: start;
+  align-self: end;
+  margin-top: 5px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #ffda75;
+  color: #291b3e;
+  font-weight: 700;
+}
