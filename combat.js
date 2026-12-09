@@ -1,0 +1,5 @@
+// Arena geometry and combat helpers. Coordinates are world-space pixels.
+function arenaWalls(n){if(n===1)return [];return [{x:125,y:95,w:35,h:245},{x:310,y:200,w:42,h:145},{x:590,y:180,w:40,h:170},...(n>=12?[{x:830,y:215,w:65,h:95}]:[])];}
+function blocked(x,y,r,walls){return walls.some(b=>{const a=Math.max(b.x,Math.min(x,b.x+b.w)),c=Math.max(b.y,Math.min(y,b.y+b.h));return Math.hypot(x-a,y-c)<r;});}
+function drawWalls(c,walls,world){const colors=['#66547e','#38677d','#426c54','#76557e','#825481'];for(const b of walls){c.fillStyle='#080b2070';c.fillRect(b.x+5,b.y+7,b.w,b.h);c.fillStyle=colors[world];c.fillRect(b.x,b.y,b.w,b.h);c.strokeStyle='#ffffff55';c.lineWidth=2;c.strokeRect(b.x,b.y,b.w,b.h);c.strokeStyle='#00000044';for(let y=b.y+24;y<b.y+b.h;y+=24){c.beginPath();c.moveTo(b.x,y);c.lineTo(b.x+b.w,y);c.stroke();}}}
+function strikeTargets(p,enemies,walls,range){return enemies.filter(e=>Math.hypot(p.x-e.x,p.y-e.y)<=range&&!Array.from({length:9},(_,i)=>i/8).some(t=>blocked(p.x+(e.x-p.x)*t,p.y+(e.y-p.y)*t,2,walls)));}

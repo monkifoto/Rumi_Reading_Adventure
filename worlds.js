@@ -1,0 +1,15 @@
+function drawWorld(c,w,n,W,H){
+ const themes=[['#35254e','#17192f','#b48ce8'],['#223e61','#121e35','#53d7e8'],['#31594f','#182f38','#8bd5aa'],['#503650','#251e36','#c88af2'],['#53305f','#251b43','#f7a0db']];let [top,bottom,accent]=themes[w];let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,top);g.addColorStop(1,bottom);c.fillStyle=g;c.fillRect(0,0,W,H);
+ const rect=(x,y,a,b,col)=>{c.fillStyle=col;c.fillRect(x,y,a,b)},ellipse=(x,y,a,b,col)=>{c.fillStyle=col;c.beginPath();c.ellipse(x,y,a,b,0,0,7);c.fill()},poly=(pts,col)=>{c.fillStyle=col;c.beginPath();pts.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()};
+ const rand=i=>{let v=Math.sin(i*127.1+n*311.7)*43758.5453;return v-Math.floor(v)};
+ if(w===1){for(let i=0;i<17;i++){let x=i*60,h=35+rand(i)*60;rect(x,100-h,48,h,'#17243b');for(let j=0;j<3;j++)for(let k=0;k<3;k++)rect(x+7+j*13,105-h+k*13,6,7,rand(i*9+j*3+k)>.5?'#65c9d488':'#344961')}rect(0,100,W,5,accent);for(let i=0;i<9;i++){rect(i*120+20,480,72,4,'#d6b6e455');} }
+ else if(w===2){for(let i=0;i<20;i++){let x=i*53,y=35+rand(i)*25;rect(x-4,y,8,35,'#564b55');ellipse(x,y,26,27,'#23483f');ellipse(x-8,y-8,20,22,'#43745b')}for(let i=0;i<22;i++){let x=rand(i+40)*W,y=465+rand(i+80)*45;ellipse(x,y,7,3,accent+'88')}}
+ else if(w===3){for(let i=0;i<12;i++){let x=i*84;rect(x,10,48,75,'#211b33');c.fillStyle='#65496c';c.beginPath();c.roundRect(x+8,20,32,52,[18,18,0,0]);c.fill();ellipse(x+24,49,5,11,'#f6b96a')}rect(0,86,W,5,accent+'66');}
+ else {for(let i=0;i<8;i++){let x=i*135+15;poly([[x,0],[x+24,0],[x+100,105],[x-60,105]],accent+'19');ellipse(x+12,13,14,8,accent);if(w===0){rect(x,42,65,35,'#201c35');rect(x+4,46,57,4,'#a68db8');}else{rect(x,50,72,25,'#30223f');ellipse(x+36,62,18,9,accent+'88')}}}
+ // Quiet playable floor: decorative patterns stay low contrast and outside answer labels.
+ c.strokeStyle=accent+'20';c.lineWidth=1;for(let y=110;y<H;y+=48){c.beginPath();c.moveTo(0,y);c.lineTo(W,y);c.stroke()}for(let x=0;x<W;x+=80){c.beginPath();c.moveTo(x,100);c.lineTo(x,H);c.stroke()}
+ for(let i=0;i<18;i++){let x=rand(i+100)*W,y=115+rand(i+150)*350;ellipse(x,y,2+rand(i)*3,2,accent+'44')}
+ for(let i=0;i<12;i++){let x=40+i*80,y=H-12; if(w===2){ellipse(x,y,24,12,'#244c43');ellipse(x-8,y-6,12,9,'#50856a');ellipse(x+8,y-4,10,8,'#78ad83');}else if(w===3){rect(x-26,y-10,52,20,'#604761');rect(x-22,y-8,44,3,'#a47b9d');}else{rect(x-25,y-5,50,4,accent+'88');ellipse(x,y-8,4,4,accent);}}for(let i=0;i<8;i++){let x=60+i*125; if(w===0||w===4){poly([[x,36],[x+12,36],[x+85,190],[x-65,190]],accent+'12');}else if(w===2){ellipse(x,89,18,5,'#a5e8ad33');}else if(w===1){rect(x,88,35,4,accent+'aa');}}rect(0,0,W,34,'#100d2477');
+}
+const illustratedWorlds11=Array.from({length:5},(_,i)=>{const im=new Image();im.src=`assets/world-${i}.svg`;return im});
+const fallbackWorld11=drawWorld;drawWorld=function(c,w,n,W,H){const im=illustratedWorlds11[w];if(!im.naturalWidth)return fallbackWorld11(c,w,n,W,H);c.drawImage(im,0,0,W,H);c.fillStyle='#100d2466';c.fillRect(0,0,W,34)};
